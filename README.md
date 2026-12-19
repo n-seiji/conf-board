@@ -72,6 +72,8 @@ pnpm run deploy:production
 pnpm smoke https://conf-board.<subdomain>.workers.dev
 ```
 
+公開前のブラウザ確認は、`pnpm exec vite preview --host 127.0.0.1 --port 4173` を起動したまま `node scripts/check-deploy-browser.cjs` を実行します。スクショとJSONは一時ディレクトリ（実行時に表示）へ出力されます。Playwrightの場所とChromeは `PLAYWRIGHT_MODULE` / `CHROME_PATH` で指定できます。
+
 `pnpm deploy` はpnpm自身のコマンドなので、`pnpm run deploy production` または `pnpm run deploy:production` を使います。
 
 [Cloudflare Vite pluginの環境選択](https://developers.cloudflare.com/workers/vite-plugin/reference/cloudflare-environments/)はビルド時の `CLOUDFLARE_ENV` で決まります。デプロイスクリプトはproductionを指定してビルドし、生成Worker名が `conf-board`、BOARDが自身のクラスを参照することを検査して公開します。

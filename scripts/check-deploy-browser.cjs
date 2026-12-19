@@ -1,8 +1,9 @@
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
+const os = require("node:os");
 (async () => {
-  const root = require("node:path").resolve("docs/evidence/deploy");
+  const root = require("node:path").join(os.tmpdir(), "conf-board-deploy-browser");
   fs.mkdirSync(root, { recursive: true });
   const browser = await chromium.launch({
     headless: true,
@@ -40,6 +41,7 @@ const assert = require("node:assert/strict");
       await page.close();
     }
     fs.writeFileSync(root + "/browser.json", JSON.stringify(report, null, 2) + "\n");
+    console.log("Wrote", root);
     console.log("PASS phone / display / admin: HTTP 200, UI elements visible, no page errors");
   } finally {
     await browser.close();
