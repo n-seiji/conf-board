@@ -41,7 +41,7 @@ pnpm check   # oxlint + oxfmt + tsc + vitest
 
 公開先は本番の `conf-board` のみです。ローカル開発では `conf-board-local` を使います。本番Worker名とDurable Objectの移行タグ `v1` を維持します。
 
-Node.js 24 と `package.json` 指定のpnpmを使用します。
+`.node-version` の Node.js と `package.json` 指定のpnpmを使用します。
 
 ### GitHub Actions の初回設定
 
